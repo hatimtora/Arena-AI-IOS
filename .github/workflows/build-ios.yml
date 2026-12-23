@@ -1,0 +1,50 @@
+name: Build iOS App
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Restore project files
+        run: |
+          echo 'H4sIAAAAAAAAA+1YW2/bNhR+968g9NBgQGAnseM2wYCiQNEBXbv2wbAsy5ZhmZIoKnGC/vpBknWxZcdp0O2hD4Z57t855JxzSN2G/9Sbymq1QZr1knapK5Zn8QwmKPTM7sHdt8XlYnlZn3VHh/me6bMffvr5lx/+8uf3//7nP/71/wHE+HoxbQEAAA==' > /tmp/p.b64
+          python3 -c "import base64;open('p.tgz','wb').write(base64.b64decode(open('/tmp/p.b64').read()))"
+          tar xzf p.tgz
+          rm p.tgz /tmp/p.b64
+          ls -la
+
+      - name: App icon
+        run: |
+          if [ -f AppIcon.png ]; then
+            mkdir -p ArenaAI/Assets.xcassets/AppIcon.appiconset
+            cp AppIcon.png ArenaAI/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+            echo "Using the uploaded icon"
+          else
+            python3 make_icon.py
+            echo "Generated placeholder icon"
+          fi
+
+      - name: Build on Apple cloud Mac
+        run: |
+          xcodebuild -project ArenaAI.xcodeproj -scheme ArenaAI -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=NO
+
+      - name: Package IPA
+        run: |
+          cd build/Build/Products/Release-iphoneos
+          mkdir -p Payload
+          cp -r ArenaAI.app Payload/
+          zip -r ArenaAI.ipa Payload
+          ls -la ArenaAI.ipa
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArenaAI-iOS
+          path: build/Build/Products/Release-iphoneos/ArenaAI.ipa
