@@ -1,0 +1,83 @@
+name: Build iOS App 2
+
+on: 
+  workflow_dispatch:
+
+env:
+  PROJECT_BLOB: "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"
+
+jobs:
+  build-macos15:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore project
+        run: |
+          echo "$PROJECT_BLOB" | python3 -c "import base64,sys;open('p.tgz','wb').write(base64.b64decode(sys.stdin.read()))"
+          tar xzf p.tgz
+          rm -f p.tgz
+      - name: Make app icon
+        run: python3 make_icon.py
+      - name: Build app
+        run: |
+          xcodebuild -project ArenaAI.xcodeproj -scheme ArenaAI -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=NO
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ArenaAI.app Payload/
+          zip -r ArenaAI.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArenaAI-iOS-15
+          path: ArenaAI.ipa
+
+  build-macos14:
+    runs-on: macos-14
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore project
+        run: |
+          echo "$PROJECT_BLOB" | python3 -c "import base64,sys;open('p.tgz','wb').write(base64.b64decode(sys.stdin.read()))"
+          tar xzf p.tgz
+          rm -f p.tgz
+      - name: Make app icon
+        run: python3 make_icon.py
+      - name: Build app
+        run: |
+          xcodebuild -project ArenaAI.xcodeproj -scheme ArenaAI -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=NO
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ArenaAI.app Payload/
+          zip -r ArenaAI.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArenaAI-iOS-14
+          path: ArenaAI.ipa
+
+  build-macos13:
+    runs-on: macos-13
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore project
+        run: |
+          echo "$PROJECT_BLOB" | python3 -c "import base64,sys;open('p.tgz','wb').write(base64.b64decode(sys.stdin.read()))"
+          tar xzf p.tgz
+          rm -f p.tgz
+      - name: Make app icon
+        run: python3 make_icon.py
+      - name: Build app
+        run: |
+          xcodebuild -project ArenaAI.xcodeproj -scheme ArenaAI -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=NO
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ArenaAI.app Payload/
+          zip -r ArenaAI.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArenaAI-iOS-13
+        path: ArenaAI.ipa
